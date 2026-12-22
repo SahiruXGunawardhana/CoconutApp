@@ -84,10 +84,10 @@ export const components = [
     title: 'AI Farming Advisor',
     subtitle: 'Personalized Guidance & Expert Support',
     icon: 'chatbubble-ellipses-outline',
-    status: 'Coming Soon',
-    available: false,
-    accent: '#5B7C99',
-    tint: '#E8EFF5',
+    status: 'Demo Available',
+    available: true,
+    accent: '#246B50',
+    tint: '#EAF3EC',
     summary:
       'Risk-aware, adaptive retrieval-augmented guidance grounded in CRI-validated knowledge, with expert referral when risk is high.',
     highlights: [

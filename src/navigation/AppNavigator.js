@@ -9,6 +9,9 @@ import AssessmentResultsScreen from '../screens/AssessmentResultsScreen';
 import NutritionAssessmentScreen from '../screens/nutrition/NutritionAssessmentScreen';
 import NutritionResultsScreen from '../screens/nutrition/NutritionResultsScreen';
 import NutritionPlanScreen from '../screens/nutrition/NutritionPlanScreen';
+import AdvisoryHomeScreen from '../screens/advisory/AdvisoryHomeScreen';
+import AdvisoryChatScreen from '../screens/advisory/AdvisoryChatScreen';
+import AdvisoryReferralScreen from '../screens/advisory/AdvisoryReferralScreen';
 import { colors } from '../theme/colors';
 
 const Stack = createNativeStackNavigator();
@@ -45,6 +48,13 @@ export default function AppNavigator() {
           options={{ animation: 'slide_from_bottom' }}
         />
         <Stack.Screen name="NutritionPlan" component={NutritionPlanScreen} />
+        <Stack.Screen name="AdvisoryHome" component={AdvisoryHomeScreen} />
+        <Stack.Screen name="AdvisoryChat" component={AdvisoryChatScreen} />
+        <Stack.Screen
+          name="AdvisoryReferral"
+          component={AdvisoryReferralScreen}
+          options={{ animation: 'slide_from_bottom' }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

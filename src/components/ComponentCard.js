@@ -33,14 +33,14 @@ function LiveDot({ color }) {
   );
 }
 
-export default function ComponentCard({ item, onPress }) {
+export default function ComponentCard({ item, onPress, customIcon }) {
   return (
     <PressableScale onPress={onPress} style={[styles.card, item.available && styles.cardActive]} scaleTo={0.98}>
       <Text style={[styles.number, { color: item.accent }]}>{item.number}</Text>
 
       <View style={styles.row}>
         <View style={[styles.iconTile, { backgroundColor: item.tint }]}>
-          <Ionicons name={item.icon} size={28} color={item.accent} />
+          {customIcon || <Ionicons name={item.icon} size={28} color={item.accent} />}
         </View>
         <View style={styles.texts}>
           <Text style={styles.title}>{item.title}</Text>

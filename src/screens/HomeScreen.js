@@ -19,6 +19,7 @@ import PrimaryButton from '../components/PrimaryButton';
 import InfoModal from '../components/InfoModal';
 import BottomNav from '../components/BottomNav';
 import FadeInView from '../components/FadeInView';
+import CocoGuideAvatar from '../components/advisory/CocoGuideAvatar';
 import useStatusBar from '../utils/useStatusBar';
 import { getGreeting } from '../utils/demoHelpers';
 import { colors, gradients } from '../theme/colors';
@@ -36,7 +37,7 @@ import {
 const sampleNotifications = [
   { id: 1, icon: 'scan-outline', title: 'Sample survey ready to review', body: 'Demonstration flight 14 — simulated overview.' },
   { id: 2, icon: 'alert-circle-outline', title: 'Sample hotspot flagged', body: 'Block A, north-east section (simulated).' },
-  { id: 3, icon: 'sparkles-outline', title: 'New components in development', body: 'SeedLens and Advisor are coming soon.' },
+  { id: 3, icon: 'sparkles-outline', title: 'New components in development', body: 'SeedLens is coming soon.' },
 ];
 
 export default function HomeScreen({ navigation, route }) {
@@ -62,16 +63,18 @@ export default function HomeScreen({ navigation, route }) {
   }, [route.params?.stamp]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const openPlantHealth = () => navigation.navigate('PlantHealth');
+  const openAdvisory = () => navigation.navigate('AdvisoryHome');
   const openComponent = (item) => {
     if (item.id === 'plant-health') {
       openPlantHealth();
     } else if (item.id === 'nutrition') {
       navigation.navigate('NutritionAssessment');
+    } else if (item.id === 'advisor') {
+      openAdvisory();
     } else {
       setModalComponent(item);
     }
   };
-  const advisor = components.find((c) => c.id === 'advisor');
 
   return (
     <View style={styles.root}>
@@ -143,7 +146,11 @@ export default function HomeScreen({ navigation, route }) {
           <SectionHeader title="Explore AI Solutions" />
           {components.map((item, i) => (
             <FadeInView key={item.id} delay={180 + i * 90}>
-              <ComponentCard item={item} onPress={() => openComponent(item)} />
+              <ComponentCard
+                item={item}
+                onPress={() => openComponent(item)}
+                customIcon={item.id === 'advisor' ? <CocoGuideAvatar size={38} /> : null}
+              />
             </FadeInView>
           ))}
         </View>
@@ -168,9 +175,9 @@ export default function HomeScreen({ navigation, route }) {
               <QuickActionCard
                 icon="chatbubbles-outline"
                 label="Explore Advisory"
-                accent="#5B7C99"
-                tint="#E8EFF5"
-                onPress={() => setModalComponent(advisor)}
+                accent="#246B50"
+                tint="#EAF3EC"
+                onPress={openAdvisory}
               />
             </View>
           </View>

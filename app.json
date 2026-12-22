@@ -1,24 +1,41 @@
 {
   "expo": {
-    "name": "CoconutApp",
-    "slug": "CoconutApp",
-    "version": "1.0.0",
+    "name": "CocoPulse AI",
+    "slug": "cocopulse-ai",
+    "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#123D32",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false
     },
     "android": {
+      "package": "lk.cocopulse.ai",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#113B2F",
+        "foregroundImage": "./assets/android-icon-foreground.png"
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#123D32"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CocoPulse AI uses your photos only to show a preview in the demo. Nothing is uploaded or analysed."
+        }
+      ]
+    ]
   }
 }

@@ -1,0 +1,41 @@
+import React from 'react';
+import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import SplashScreen from '../screens/SplashScreen';
+import HomeScreen from '../screens/HomeScreen';
+import PlantHealthScreen from '../screens/PlantHealthScreen';
+import DiagnosticScanScreen from '../screens/DiagnosticScanScreen';
+import AssessmentResultsScreen from '../screens/AssessmentResultsScreen';
+import { colors } from '../theme/colors';
+
+const Stack = createNativeStackNavigator();
+
+const navTheme = {
+  ...DefaultTheme,
+  colors: { ...DefaultTheme.colors, background: colors.background, card: colors.background, primary: colors.green },
+};
+
+export default function AppNavigator() {
+  return (
+    <NavigationContainer theme={navTheme}>
+      <Stack.Navigator
+        initialRouteName="Splash"
+        screenOptions={{
+          headerShown: false,
+          animation: 'slide_from_right',
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="Splash" component={SplashScreen} options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="Home" component={HomeScreen} options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="PlantHealth" component={PlantHealthScreen} />
+        <Stack.Screen name="DiagnosticScan" component={DiagnosticScanScreen} />
+        <Stack.Screen
+          name="AssessmentResults"
+          component={AssessmentResultsScreen}
+          options={{ animation: 'slide_from_bottom' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}

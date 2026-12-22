@@ -36,7 +36,7 @@ import {
 const sampleNotifications = [
   { id: 1, icon: 'scan-outline', title: 'Sample survey ready to review', body: 'Demonstration flight 14 — simulated overview.' },
   { id: 2, icon: 'alert-circle-outline', title: 'Sample hotspot flagged', body: 'Block A, north-east section (simulated).' },
-  { id: 3, icon: 'sparkles-outline', title: 'New components in development', body: 'Nutrition, SeedLens and Advisor are coming soon.' },
+  { id: 3, icon: 'sparkles-outline', title: 'New components in development', body: 'SeedLens and Advisor are coming soon.' },
 ];
 
 export default function HomeScreen({ navigation, route }) {
@@ -62,7 +62,15 @@ export default function HomeScreen({ navigation, route }) {
   }, [route.params?.stamp]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const openPlantHealth = () => navigation.navigate('PlantHealth');
-  const openComponent = (item) => (item.available ? openPlantHealth() : setModalComponent(item));
+  const openComponent = (item) => {
+    if (item.id === 'plant-health') {
+      openPlantHealth();
+    } else if (item.id === 'nutrition') {
+      navigation.navigate('NutritionAssessment');
+    } else {
+      setModalComponent(item);
+    }
+  };
   const advisor = components.find((c) => c.id === 'advisor');
 
   return (

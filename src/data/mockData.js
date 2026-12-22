@@ -46,8 +46,8 @@ export const components = [
     title: 'Precision Nutrition',
     subtitle: 'Smart Fertilizer Planning & Nutrient Insights',
     icon: 'flask-outline',
-    status: 'Coming Soon',
-    available: false,
+    status: 'Demo Available',
+    available: true,
     accent: '#B58A3E',
     tint: '#F7EEDC',
     summary:

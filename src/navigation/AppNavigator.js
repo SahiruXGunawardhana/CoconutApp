@@ -6,6 +6,9 @@ import HomeScreen from '../screens/HomeScreen';
 import PlantHealthScreen from '../screens/PlantHealthScreen';
 import DiagnosticScanScreen from '../screens/DiagnosticScanScreen';
 import AssessmentResultsScreen from '../screens/AssessmentResultsScreen';
+import NutritionAssessmentScreen from '../screens/nutrition/NutritionAssessmentScreen';
+import NutritionResultsScreen from '../screens/nutrition/NutritionResultsScreen';
+import NutritionPlanScreen from '../screens/nutrition/NutritionPlanScreen';
 import { colors } from '../theme/colors';
 
 const Stack = createNativeStackNavigator();
@@ -35,6 +38,13 @@ export default function AppNavigator() {
           component={AssessmentResultsScreen}
           options={{ animation: 'slide_from_bottom' }}
         />
+        <Stack.Screen name="NutritionAssessment" component={NutritionAssessmentScreen} />
+        <Stack.Screen
+          name="NutritionResults"
+          component={NutritionResultsScreen}
+          options={{ animation: 'slide_from_bottom' }}
+        />
+        <Stack.Screen name="NutritionPlan" component={NutritionPlanScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

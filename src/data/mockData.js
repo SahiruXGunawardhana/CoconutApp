@@ -65,8 +65,8 @@ export const components = [
     title: 'SeedLens',
     subtitle: 'Seedling Quality & Variety Assessment',
     icon: 'leaf-outline',
-    status: 'Coming Soon',
-    available: false,
+    status: 'Demo Available',
+    available: true,
     accent: '#3A8A68',
     tint: '#E3F1E8',
     summary:

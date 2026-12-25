@@ -37,7 +37,7 @@ import {
 const sampleNotifications = [
   { id: 1, icon: 'scan-outline', title: 'Sample survey ready to review', body: 'Demonstration flight 14 — simulated overview.' },
   { id: 2, icon: 'alert-circle-outline', title: 'Sample hotspot flagged', body: 'Block A, north-east section (simulated).' },
-  { id: 3, icon: 'sparkles-outline', title: 'New components in development', body: 'SeedLens is coming soon.' },
+  { id: 3, icon: 'sparkles-outline', title: 'All four demo modules ready', body: 'Plant Health, Nutrition, SeedLens and Advisory demos are available.' },
 ];
 
 export default function HomeScreen({ navigation, route }) {
@@ -69,6 +69,8 @@ export default function HomeScreen({ navigation, route }) {
       openPlantHealth();
     } else if (item.id === 'nutrition') {
       navigation.navigate('NutritionAssessment');
+    } else if (item.id === 'seedlens') {
+      navigation.navigate('SeedLensHome');
     } else if (item.id === 'advisor') {
       openAdvisory();
     } else {

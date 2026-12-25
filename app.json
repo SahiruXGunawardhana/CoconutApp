@@ -33,7 +33,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "CocoPulse AI uses your photos only to show a preview in the demo. Nothing is uploaded or analysed."
+          "photosPermission": "CocoPulse AI uses your photos only to show a preview in the demo. Nothing is uploaded or analysed.",
+          "cameraPermission": "CocoPulse AI uses your camera only to capture seedling preview photos locally."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "CocoPulse AI uses your camera to scan SeedLens Seedling Passport QR codes."
         }
       ]
     ]

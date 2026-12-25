@@ -12,6 +12,10 @@ import NutritionPlanScreen from '../screens/nutrition/NutritionPlanScreen';
 import AdvisoryHomeScreen from '../screens/advisory/AdvisoryHomeScreen';
 import AdvisoryChatScreen from '../screens/advisory/AdvisoryChatScreen';
 import AdvisoryReferralScreen from '../screens/advisory/AdvisoryReferralScreen';
+import SeedLensHomeScreen from '../screens/seedlens/SeedLensHomeScreen';
+import SeedlingScanScreen from '../screens/seedlens/SeedlingScanScreen';
+import SeedlingResultsScreen from '../screens/seedlens/SeedlingResultsScreen';
+import SeedlingPassportScreen from '../screens/seedlens/SeedlingPassportScreen';
 import { colors } from '../theme/colors';
 
 const Stack = createNativeStackNavigator();
@@ -55,6 +59,14 @@ export default function AppNavigator() {
           component={AdvisoryReferralScreen}
           options={{ animation: 'slide_from_bottom' }}
         />
+        <Stack.Screen name="SeedLensHome" component={SeedLensHomeScreen} />
+        <Stack.Screen name="SeedlingScan" component={SeedlingScanScreen} />
+        <Stack.Screen
+          name="SeedlingResults"
+          component={SeedlingResultsScreen}
+          options={{ animation: 'slide_from_bottom' }}
+        />
+        <Stack.Screen name="SeedlingPassport" component={SeedlingPassportScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

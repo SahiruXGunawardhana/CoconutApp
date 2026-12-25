@@ -24,6 +24,7 @@ import PressableScale from '../../components/PressableScale';
 import DemoNotice from '../../components/DemoNotice';
 import InfoModal from '../../components/InfoModal';
 import FadeInView from '../../components/FadeInView';
+import BottomNav from '../../components/BottomNav';
 import PalmLogo from '../../components/PalmLogo';
 import NutritionInputCard from '../../components/nutrition/NutritionInputCard';
 import useStatusBar from '../../utils/useStatusBar';
@@ -259,7 +260,7 @@ export default function NutritionAssessmentScreen({ navigation, route }) {
         <ScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingBottom: insets.bottom + 140 }}
+          contentContainerStyle={{ paddingBottom: insets.bottom + 120 }}
         >
           <ScreenHeader
             overline="COMPONENT 02 · PRECISION NUTRITION"
@@ -801,25 +802,27 @@ export default function NutritionAssessmentScreen({ navigation, route }) {
               title="Demonstration prototype"
               message="Outputs are predefined illustrative examples for CRI research discussions. No live ML model, satellite feed or weather forecast is connected."
             />
+
+            {/* Primary CTA */}
+            <View style={{ marginTop: 22 }}>
+              {errorList.length > 0 ? (
+                <View style={styles.errorBanner}>
+                  <Ionicons name="alert-circle" size={16} color={colors.alert} />
+                  <Text style={styles.errorBannerText}>{errorList[0]}</Text>
+                </View>
+              ) : null}
+              <PrimaryButton
+                label="Analyze & Optimize Plan"
+                icon="sparkles"
+                onPress={handleAnalyze}
+                shake={shake}
+              />
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
 
-      {/* Sticky Bottom CTA */}
-      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 12) + 4 }]}>
-        {errorList.length > 0 ? (
-          <View style={styles.errorBanner}>
-            <Ionicons name="alert-circle" size={16} color={colors.alert} />
-            <Text style={styles.errorBannerText}>{errorList[0]}</Text>
-          </View>
-        ) : null}
-        <PrimaryButton
-          label="Analyze & Optimize Plan"
-          icon="sparkles"
-          onPress={handleAnalyze}
-          shake={shake}
-        />
-      </View>
+      {!analyzing ? <BottomNav active="none" /> : null}
 
       {/* Simulated analysis overlay */}
       {analyzing ? <NutritionLoadingOverlay onDone={handleAnalysisDone} /> : null}

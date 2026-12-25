@@ -9,6 +9,7 @@ import PressableScale from '../../components/PressableScale';
 import DemoNotice from '../../components/DemoNotice';
 import InfoModal from '../../components/InfoModal';
 import FadeInView from '../../components/FadeInView';
+import BottomNav from '../../components/BottomNav';
 import SeedlingIllustration from '../../components/seedlens/SeedlingIllustration';
 import SeedlingQRScanner from '../../components/seedlens/SeedlingQRScanner';
 import SeedlingAnalysisOverlay from '../../components/seedlens/SeedlingAnalysisOverlay';
@@ -52,7 +53,7 @@ export default function SeedLensHomeScreen({ navigation }) {
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 36 }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 120 }}>
         <ScreenHeader
           overline="COMPONENT 03 · SEEDLING INTELLIGENCE"
           title="SeedLens"
@@ -175,6 +176,8 @@ export default function SeedLensHomeScreen({ navigation }) {
           />
         </View>
       </ScrollView>
+
+      {!runningScenario ? <BottomNav active="none" /> : null}
 
       {/* In-screen QR Scanner Modal */}
       <SeedlingQRScanner

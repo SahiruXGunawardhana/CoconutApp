@@ -5,30 +5,38 @@ import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import PressableScale from './PressableScale';
 import InfoModal from './InfoModal';
+import CocoGuideAvatar from './advisory/CocoGuideAvatar';
 import { colors } from '../theme/colors';
 import { fonts, type } from '../theme/typography';
 import { researchMeta } from '../data/mockData';
 
 const items = [
   { id: 'home', label: 'Home', icon: 'home-outline', iconActive: 'home' },
-  { id: 'plant', label: 'Plant Health', icon: 'leaf-outline', iconActive: 'leaf' },
-  { id: 'explore', label: 'Explore', icon: 'compass-outline', iconActive: 'compass' },
+  { id: 'contact', label: 'Contact CRI', icon: 'call-outline', iconActive: 'call' },
+  { id: 'advisor', label: 'AI Advisor', isChatbot: true },
   { id: 'profile', label: 'Profile', icon: 'person-outline', iconActive: 'person' },
 ];
 
-export default function BottomNav({ active = 'home', onExplore }) {
+export default function BottomNav({ active = 'home' }) {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const [profileOpen, setProfileOpen] = useState(false);
 
+  const effectiveActive = profileOpen ? 'profile' : active;
+
   const handle = (id) => {
     if (id === 'home') {
-      if (active !== 'home') navigation.popTo('Home');
-    } else if (id === 'plant') {
-      if (active !== 'plant') navigation.navigate('PlantHealth');
-    } else if (id === 'explore') {
-      if (onExplore) onExplore();
-      else navigation.popTo('Home', { scrollTo: 'solutions', stamp: Date.now() });
+      if (active !== 'home') {
+        navigation.popTo('Home');
+      }
+    } else if (id === 'contact') {
+      if (active !== 'contact') {
+        navigation.navigate('ContactCRI');
+      }
+    } else if (id === 'advisor') {
+      if (active !== 'advisor') {
+        navigation.navigate('AdvisoryHome');
+      }
     } else if (id === 'profile') {
       setProfileOpen(true);
     }
@@ -39,11 +47,29 @@ export default function BottomNav({ active = 'home', onExplore }) {
       <View pointerEvents="box-none" style={[styles.wrap, { paddingBottom: Math.max(insets.bottom, 10) }]}>
         <View style={styles.bar}>
           {items.map((it) => {
-            const isActive = it.id === active;
+            const isActive = it.id === effectiveActive;
             return (
-              <PressableScale key={it.id} onPress={() => handle(it.id)} style={[styles.item, isActive && styles.itemActive]} scaleTo={0.92}>
-                <Ionicons name={isActive ? it.iconActive : it.icon} size={21} color={isActive ? colors.white : colors.textSecondary} />
-                {isActive ? <Text style={styles.activeLabel} numberOfLines={1}>{it.label}</Text> : null}
+              <PressableScale
+                key={it.id}
+                onPress={() => handle(it.id)}
+                style={[styles.item, isActive && styles.itemActive]}
+                scaleTo={0.92}
+                accessibilityLabel={it.label}
+              >
+                {it.isChatbot ? (
+                  <CocoGuideAvatar size={22} variant={isActive ? 'light' : 'forest'} />
+                ) : (
+                  <Ionicons
+                    name={isActive ? it.iconActive : it.icon}
+                    size={21}
+                    color={isActive ? colors.white : colors.textSecondary}
+                  />
+                )}
+                {isActive ? (
+                  <Text style={styles.activeLabel} numberOfLines={1}>
+                    {it.label}
+                  </Text>
+                ) : null}
               </PressableScale>
             );
           })}
@@ -91,7 +117,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: colors.white,
     borderRadius: 30,
-    padding: 8,
+    padding: 7,
     justifyContent: 'space-between',
     alignItems: 'center',
     shadowColor: '#0B2A22',
@@ -104,18 +130,26 @@ const styles = StyleSheet.create({
   },
   item: {
     height: 48,
-    minWidth: 52,
+    minWidth: 48,
     borderRadius: 24,
-    paddingHorizontal: 14,
+    paddingHorizontal: 13,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  itemActive: { backgroundColor: colors.forest, paddingHorizontal: 18 },
-  activeLabel: { fontFamily: fonts.bold, fontSize: 13, color: colors.white, marginLeft: 8 },
+  itemActive: { backgroundColor: colors.forest, paddingHorizontal: 16 },
+  activeLabel: { fontFamily: fonts.bold, fontSize: 12.5, color: colors.white, marginLeft: 7 },
   profileList: { marginTop: 18, backgroundColor: '#F7F9F6', borderRadius: 18, padding: 14 },
   profileRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7 },
-  profileIcon: { width: 34, height: 34, borderRadius: 12, backgroundColor: colors.mint, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  profileIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 12,
+    backgroundColor: colors.mint,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
   profileLabel: { ...type.caption, color: colors.textSecondary },
   profileValue: { ...type.bodyStrong, color: colors.text },
 });

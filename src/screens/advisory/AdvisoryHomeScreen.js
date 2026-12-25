@@ -19,6 +19,7 @@ import PrimaryButton from '../../components/PrimaryButton';
 import DemoNotice from '../../components/DemoNotice';
 import InfoModal from '../../components/InfoModal';
 import FadeInView from '../../components/FadeInView';
+import BottomNav from '../../components/BottomNav';
 import CocoGuideAvatar from '../../components/advisory/CocoGuideAvatar';
 import useStatusBar from '../../utils/useStatusBar';
 import { colors } from '../../theme/colors';
@@ -95,7 +96,7 @@ export default function AdvisoryHomeScreen({ navigation }) {
         <ScrollView
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingBottom: insets.bottom + 36 }}
+          contentContainerStyle={{ paddingBottom: insets.bottom + 120 }}
         >
           <ScreenHeader
             overline="COMPONENT 04 · AGRICULTURAL ADVISORY"
@@ -279,6 +280,8 @@ export default function AdvisoryHomeScreen({ navigation }) {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      <BottomNav active="advisor" />
 
       {/* Unavailable Language Modal */}
       <InfoModal

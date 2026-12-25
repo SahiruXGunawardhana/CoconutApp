@@ -183,7 +183,7 @@ export default function PlantHealthScreen({ navigation }) {
         </View>
       </ScrollView>
 
-      <BottomNav active="plant" />
+      <BottomNav active="none" />
     </View>
   );
 }

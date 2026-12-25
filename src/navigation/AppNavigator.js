@@ -3,6 +3,7 @@ import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import SplashScreen from '../screens/SplashScreen';
 import HomeScreen from '../screens/HomeScreen';
+import ContactCRIScreen from '../screens/ContactCRIScreen';
 import PlantHealthScreen from '../screens/PlantHealthScreen';
 import DiagnosticScanScreen from '../screens/DiagnosticScanScreen';
 import AssessmentResultsScreen from '../screens/AssessmentResultsScreen';
@@ -38,6 +39,7 @@ export default function AppNavigator() {
       >
         <Stack.Screen name="Splash" component={SplashScreen} options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="Home" component={HomeScreen} options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="ContactCRI" component={ContactCRIScreen} />
         <Stack.Screen name="PlantHealth" component={PlantHealthScreen} />
         <Stack.Screen name="DiagnosticScan" component={DiagnosticScanScreen} />
         <Stack.Screen

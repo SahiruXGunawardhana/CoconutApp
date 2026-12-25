@@ -27,6 +27,7 @@ export default function SeedLensHomeScreen({ navigation }) {
   const [scannerOpen, setScannerOpen] = useState(false);
   const [stationModal, setStationModal] = useState(false);
   const [runningScenario, setRunningScenario] = useState(null);
+  const [selectedAction, setSelectedAction] = useState('scan');
 
   useEffect(() => {
     if (!runningScenario) return undefined;
@@ -93,31 +94,67 @@ export default function SeedLensHomeScreen({ navigation }) {
             </View>
           </FadeInView>
 
-          {/* Two Main Actions */}
+          {/* Two Main Actions — equal-width side-by-side cards with smart green selection */}
           <FadeInView delay={70} style={{ marginTop: 18 }}>
             <View style={styles.actionsRow}>
               <PressableScale
                 scaleTo={0.97}
-                style={styles.actionTile}
-                onPress={() => navigation.navigate('SeedlingScan', { resetStamp: Date.now() })}
+                style={[styles.actionTile, selectedAction === 'scan' && styles.actionTileActive]}
+                onPress={() => {
+                  setSelectedAction('scan');
+                  navigation.navigate('SeedlingScan', { resetStamp: Date.now() });
+                }}
               >
-                <View style={[styles.actionIcon, { backgroundColor: colors.mint }]}>
-                  <Ionicons name="camera-outline" size={24} color={colors.green} />
+                <View style={styles.actionTopRow}>
+                  <View style={[styles.actionIcon, selectedAction === 'scan' ? styles.actionIconActive : { backgroundColor: colors.mint }]}>
+                    <Ionicons
+                      name="camera-outline"
+                      size={23}
+                      color={selectedAction === 'scan' ? '#fff' : colors.green}
+                    />
+                  </View>
+                  {selectedAction === 'scan' ? (
+                    <View style={styles.actionDot}>
+                      <Ionicons name="checkmark" size={12} color={colors.forest} />
+                    </View>
+                  ) : null}
                 </View>
-                <Text style={styles.actionTitle}>Scan a Seedling</Text>
-                <Text style={styles.actionSub}>Add photos and check seedling quality.</Text>
+                <Text style={[styles.actionTitle, selectedAction === 'scan' && { color: '#fff' }]}>
+                  Scan a Seedling
+                </Text>
+                <Text style={[styles.actionSub, selectedAction === 'scan' && { color: 'rgba(255,255,255,0.8)' }]}>
+                  Add photos and check seedling quality.
+                </Text>
               </PressableScale>
 
               <PressableScale
                 scaleTo={0.97}
-                style={[styles.actionTile, { marginLeft: 12 }]}
-                onPress={() => setScannerOpen(true)}
+                style={[styles.actionTile, { marginLeft: 12 }, selectedAction === 'qr' && styles.actionTileActive]}
+                onPress={() => {
+                  setSelectedAction('qr');
+                  setScannerOpen(true);
+                }}
               >
-                <View style={[styles.actionIcon, { backgroundColor: colors.goldSoft }]}>
-                  <Ionicons name="qr-code-outline" size={24} color="#9A6414" />
+                <View style={styles.actionTopRow}>
+                  <View style={[styles.actionIcon, selectedAction === 'qr' ? styles.actionIconActive : { backgroundColor: colors.mint }]}>
+                    <Ionicons
+                      name="qr-code-outline"
+                      size={23}
+                      color={selectedAction === 'qr' ? '#fff' : colors.green}
+                    />
+                  </View>
+                  {selectedAction === 'qr' ? (
+                    <View style={styles.actionDot}>
+                      <Ionicons name="checkmark" size={12} color={colors.forest} />
+                    </View>
+                  ) : null}
                 </View>
-                <Text style={styles.actionTitle}>Scan Seedling Passport</Text>
-                <Text style={styles.actionSub}>Check a seedling's recorded details.</Text>
+                <Text style={[styles.actionTitle, selectedAction === 'qr' && { color: '#fff' }]}>
+                  Scan Seedling Passport
+                </Text>
+                <Text style={[styles.actionSub, selectedAction === 'qr' && { color: 'rgba(255,255,255,0.8)' }]}>
+                  Check a seedling's recorded details.
+                </Text>
               </PressableScale>
             </View>
           </FadeInView>
@@ -229,18 +266,40 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.white,
     borderRadius: 22,
-    padding: 16,
+    padding: 15,
+    borderWidth: 1.5,
+    borderColor: colors.mintDeep,
     ...shadow.soft,
   },
-  actionIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
+  actionTileActive: {
+    backgroundColor: colors.forest,
+    borderColor: colors.forest,
+  },
+  actionTopRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     marginBottom: 12,
   },
-  actionTitle: { ...type.h3, fontSize: 15, color: colors.text },
+  actionIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  actionIconActive: {
+    backgroundColor: 'rgba(255,255,255,0.16)',
+  },
+  actionDot: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  actionTitle: { ...type.h3, fontSize: 14.5, lineHeight: 20, color: colors.text },
   actionSub: { ...type.caption, color: colors.textSecondary, marginTop: 4, lineHeight: 17 },
 
   sectionTitle: { ...type.h2, fontSize: 19, color: colors.text },

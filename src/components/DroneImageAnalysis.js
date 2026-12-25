@@ -26,25 +26,33 @@ export default function DroneImageAnalysis({ width }) {
 
   return (
     <View>
-      {/* Choose analysis */}
+      {/* Choose analysis: two equal-width VARI / NDVI cards side by side */}
       <View style={styles.tabs}>
-        {droneAnalyses.map((a) => {
+        {droneAnalyses.map((a, idx) => {
           const active = a.id === activeId;
           return (
-            <PressableScale
-              key={a.id}
-              scaleTo={0.97}
-              onPress={() => setActiveId(a.id)}
-              style={[styles.tab, active && styles.tabActive]}
-            >
-              <View style={[styles.tabIcon, active && { backgroundColor: 'rgba(255,255,255,0.16)' }]}>
-                <Ionicons name={a.icon} size={18} color={active ? '#fff' : colors.green} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={[styles.tabTitle, active && { color: '#fff' }]} numberOfLines={1}>{a.tabTitle}</Text>
-                <Text style={[styles.tabSub, active && { color: colors.gold }]}>{a.tabSub}</Text>
-              </View>
-            </PressableScale>
+            <View key={a.id} style={[styles.tabCol, idx > 0 && { marginLeft: 12 }]}>
+              <PressableScale
+                scaleTo={0.97}
+                onPress={() => setActiveId(a.id)}
+                style={[styles.tab, active && styles.tabActive]}
+              >
+                <View style={styles.tabTop}>
+                  <View style={[styles.tabIcon, active && styles.tabIconActive]}>
+                    <Ionicons name={a.icon} size={20} color={active ? '#fff' : colors.green} />
+                  </View>
+                  {active ? (
+                    <View style={styles.tabCheck}>
+                      <Ionicons name="checkmark" size={12} color={colors.forest} />
+                    </View>
+                  ) : null}
+                </View>
+                <Text style={[styles.tabCode, active && { color: '#fff' }]}>{a.tabSub}</Text>
+                <Text style={[styles.tabDesc, active && { color: colors.gold }]} numberOfLines={1}>
+                  {a.tabTitle}
+                </Text>
+              </PressableScale>
+            </View>
           );
         })}
       </View>
@@ -323,12 +331,41 @@ function ResultCard({ config, width }) {
 }
 
 const styles = StyleSheet.create({
-  tabs: { flexDirection: 'row', backgroundColor: '#E9EEE8', borderRadius: 22, padding: 4, marginBottom: 14 },
-  tab: { flex: 1, flexDirection: 'row', alignItems: 'center', borderRadius: 18, paddingVertical: 10, paddingHorizontal: 10 },
-  tabActive: { backgroundColor: colors.forest, ...shadow.soft },
-  tabIcon: { width: 34, height: 34, borderRadius: 12, backgroundColor: colors.mint, alignItems: 'center', justifyContent: 'center', marginRight: 9 },
-  tabTitle: { fontFamily: fonts.bold, fontSize: 13.5, color: colors.text },
-  tabSub: { fontFamily: fonts.bold, fontSize: 10.5, letterSpacing: 1, color: colors.textSecondary },
+  tabs: { flexDirection: 'row', marginBottom: 14 },
+  tabCol: { flex: 1 },
+  tab: {
+    backgroundColor: colors.white,
+    borderRadius: 20,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    borderWidth: 1.5,
+    borderColor: colors.mintDeep,
+    ...shadow.soft,
+  },
+  tabActive: {
+    backgroundColor: colors.forest,
+    borderColor: colors.forest,
+  },
+  tabTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
+  tabIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: colors.mint,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabIconActive: { backgroundColor: 'rgba(255,255,255,0.16)' },
+  tabCheck: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabCode: { fontFamily: fonts.extrabold, fontSize: 16, color: colors.forest, letterSpacing: 0.3 },
+  tabDesc: { ...type.caption, fontFamily: fonts.semibold, color: colors.textSecondary, marginTop: 2 },
 
   panel: { backgroundColor: colors.white, borderRadius: 26, padding: 16, ...shadow.soft },
   panelHead: { flexDirection: 'row', alignItems: 'center' },
